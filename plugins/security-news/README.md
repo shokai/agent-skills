@@ -22,10 +22,10 @@ dependabotやrenovateのpull requestを処理する [dependency-update](../depen
 
 レポートの結論は、次の5つの語のどれかです。
 
-- **急いで更新**: 更新で解決するが、自動更新を待つと間に合わないか、自動更新では届かない。人間が更新する事を勧める
-- **dependabotを待つ**: 更新で解決し、自動更新のpull requestを待って取り込んでも、更新が要る時期に間に合う
+- **急いで更新**: プロダクトが影響を受け、更新で解決するが、自動更新を待つと間に合わないか、自動更新では届かない。人間が更新する事を勧める
+- **dependabotを待つ**: プロダクトが影響を受け、更新で解決する。自動更新のpull requestを待って取り込んでも、更新が要る時期に間に合う
 - **更新を止める**: これから届く更新を取り込むと悪化しうる
-- **何もしない**: 対象を使っているが、影響を受けない
+- **何もしない**: 対象を使っているが、影響を受けず、止める更新も無い
 - **人間の調査が要る**: 上の4つのどれにも決められない。判断に要る確認ができなかった、直ったバージョンがまだ無い、バージョンの更新では解決しない対応が要る、等
 
 ## 含まれるスキル
@@ -69,7 +69,7 @@ security-news skillを実行する。
 ニュースソース:
 - Node.jsの脆弱性の告知: https://nodejs.org/en/blog/vulnerability
 - Aikido Securityのblog: https://www.aikido.dev/blog
-リポジトリから読めない依存システム: Heroku、Cloudflare、MongoDB Atlas
+リポジトリから読めない依存システム: Example PaaS、Example CDN
 レポートの出力先: 社内wikiのexample project
 通知先: Slackの #example-channel
 知らせる相手: @example-user
@@ -87,7 +87,7 @@ security-news skillを実行する。
 ### 1件のニュースを手元で調べる
 
 ```bash
-/security-news:security-news-report [ニュースのURL] [レポートの出力先]
+/security-news:security-news-report [ニュースのURL] [プロダクト名] [対象リポジトリ] [レポートの出力先]
 ```
 
 ニュースのURLと、プロダクト名、対象リポジトリ、レポートの出力先を指定します。出力先には、wikiのproject、ファイル、sessionへの表示等を指定します。指定しなかった値は、調査を始める前に訊かれます。ユーザーと対話できない環境では、欠けている値を報告して終わります。
