@@ -4,7 +4,7 @@
 
 - Reporter: {Agent名 (model名)}
 - ニュース: {ニュースのURL}
-- 調べた日: {YYYY-MM-DD}
+- 調査日時: {YYYY-MM-DD HH:mm ±HH:MM}
 
 ## 1. 結論
 
