@@ -188,6 +188,26 @@
       "license": "MIT",
       "keywords": ["remote-control", "tmux", "session", "claude-code"],
       "category": "workflow"
+    },
+    {
+      "name": "security-news",
+      "source": "./plugins/security-news",
+      "description": "セキュリティニュースを巡回し、プロダクトが使っている物に関するニュースの影響評価レポートを作って通知する指揮。起動したsessionが指揮役になり、ニュースごとに起動したsubagentがプロダクトへの影響を調べてレポートを書く。起動プロンプトの作成と、Claude Code on the webのroutineへの登録も行う。",
+      "version": "0.1.0",
+      "author": {
+        "name": "shokai"
+      },
+      "repository": "https://github.com/shokai/agent-skills",
+      "license": "MIT",
+      "keywords": [
+        "security",
+        "security-news",
+        "vulnerability",
+        "supply-chain",
+        "report",
+        "orchestrator"
+      ],
+      "category": "security"
     }
   ]
 }
