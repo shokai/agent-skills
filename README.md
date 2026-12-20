@@ -27,6 +27,7 @@
 ### オススメ
 
 - [dependency-update](plugins/dependency-update/README.md) - dependabotやrenovateが作成した依存関係の更新pull requestを、リポジトリごとに決めた自動化段階までレビュー・修正・mergeする指揮。Claude Code on the webのroutineに登録して毎日動かす。1件の更新を手元でレビューする事もできる
+- [security-news](plugins/security-news/README.md) - セキュリティニュースを巡回し、プロダクトが使っている物に関するニュースの影響評価レポートを作って通知する。Claude Code on the webのroutineに登録して毎日動かす。1件のニュースを手元で調べる事もできる
 - [codex-consultation](plugins/codex-consultation/README.md) - Codex CLI（OpenAI）に、批判的思考の連鎖を使ったセカンドオピニオンを求める
 - [subagent-consultation](plugins/subagent-consultation/README.md) - Agentツール（subagent）に、批判的思考の連鎖を使ったセカンドオピニオンを求める
 - [conversation-context](plugins/conversation-context/README.md) - AIとの対話で決まったやる事、制約、やらない事とその理由をテキストとしてexportする。別セッションやレビューでimportできる
