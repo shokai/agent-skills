@@ -1,6 +1,6 @@
 {
   "name": "security-news",
-  "description": "セキュリティニュースを巡回し、プロダクトが使っている物に関するニュースの影響評価レポートを作って通知する指揮。起動したsessionが指揮役になり、ニュースごとに起動したsubagentがプロダクトへの影響を調べてレポートを書く。起動プロンプトの作成と、Claude Code on the webのroutineへの登録も行う。",
+  "description": "セキュリティニュースを巡回し、プロダクトが使っている物に関するニュースの影響評価レポートを作って通知するSkill。起動したsessionが指揮役になり、ニュースごとに起動したsubagentがプロダクトへの影響を調べてレポートを書く。起動プロンプトの作成と、Claude Code on the webのroutineへの登録も行う。",
   "author": {
     "name": "shokai"
   },
