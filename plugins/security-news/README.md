@@ -42,7 +42,7 @@ dependabotやrenovateのpull requestを処理する [dependency-update](../depen
 - **subagentを起動できる環境**: ニュースの調査とレポートの作成はsubagentが行います。subagentも同じ条件のmodelで動かします
 - **ニュースソースを読む手段**: 実行環境からニュースソースのサイトに届く必要があります
 - **対象リポジトリのコードを読む手段**: 読むだけで、変更はしません
-- **レポートの出力先を読み書きする手段**: wikiのproject等です
+- **レポートの出力先を読み書きする手段**: 社内ドキュメント置き場、WiKi、Cosense project等です
 - **通知先を読んで投稿する手段**: Slackのチャンネルのように、返信を1つのthreadにまとめられる場所です。過去の実行のthreadを読んで、読んだニュースを判定します
 - **`kuden` plugin**: 指揮役が `kuden:orchestrator` の心得に従い、レポートを書く時に `kuden:writing` の心得に従います
 - **routineの実行環境**: このpluginと `kuden` pluginをinstallしておきます
@@ -90,7 +90,7 @@ security-news skillを実行する。
 /security-news:security-news-report [ニュースのURL] [プロダクト名] [対象リポジトリ] [レポートの出力先]
 ```
 
-ニュースのURLと、プロダクト名、対象リポジトリ、レポートの出力先を指定します。出力先には、wikiのproject、ファイル、sessionへの表示等を指定します。指定しなかった値は、調査を始める前に訊かれます。ユーザーと対話できない環境では、欠けている値を報告して終わります。
+ニュースのURLと、プロダクト名、対象リポジトリ、レポートの出力先を指定します。出力先には、社内ドキュメント置き場、WiKi、Cosense project、ファイル、sessionへの表示等を指定します。指定しなかった値は、調査を始める前に訊かれます。ユーザーと対話できない環境では、欠けている値を報告して終わります。
 
 行うのは調査とレポートの出力だけで、コードは直しません。routine、subagent、通知先は要りません。
 
