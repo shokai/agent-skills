@@ -199,14 +199,7 @@
       },
       "repository": "https://github.com/shokai/agent-skills",
       "license": "MIT",
-      "keywords": [
-        "security",
-        "security-news",
-        "vulnerability",
-        "supply-chain",
-        "report",
-        "orchestrator"
-      ],
+      "keywords": ["security", "security-news", "vulnerability", "supply-chain", "report"],
       "category": "security"
     }
   ]
