@@ -14,7 +14,7 @@ dependency-updateは、1件ごとにAIがレビューレポートを書いてpul
 2. **修正**: 結論が「修正が必要」のdependabotのpull requestを、リポジトリのルール文書が参照する「依存関係の更新時に揃える箇所」の文書の範囲で、subagentが直してpushします。範囲外の修正が必要な物は直しません。修正後はCIを待って再レビューします
 3. **merge**: 結論が「修正無しでmerge可」で、CIが通り、conflictも人間の反対も無いpull requestを、指揮役が1件ずつmergeします。CIは全てのcheckが失敗せずに終わっている事を条件にし、GitHubの保護規則の必須の指定は読みません。failしていてもmergeしてよいcheckは、起動プロンプトにリポジトリごとに書きます。セキュリティ更新を先にmergeし、状態表現にラベルを使っているリポジトリではmerge後にmerge承認のラベルを付けます。先にmergeした物とconflictしたpull requestは、botが自分でrebaseするのを数分待ちます。subagentのcommitが積まれていてbotがrebaseしない物は、subagentがbase branchを取り込んで解消してpushし、CIを待ってmergeします
 4. **通知**: mergeの予定と結果、mergeしなかった物とその理由、レビューしたpull requestの興味深い更新、修正が必要だが自動では直さなかった等、人間の判断が必要なpull requestを、通知先の1つのthreadにまとめて投稿します
-5. **routineの登録**: 実行に必要な値を訊いて起動プロンプトを作り、Claude Code on the webのroutineを作成・更新します
+5. **routineの登録**: 実行に必要な値を質問して起動プロンプトを作り、Claude Code on the webのroutineを作成・更新します
 
 ## 含まれるスキル
 
@@ -65,7 +65,7 @@ failしていてもmergeするCI: example-org/app-serverの `docker-build`
 ### 手動で実行する
 
 同じ起動プロンプトを手元のsessionに渡すと、その場で1回実行します。routineに登録した後の初回は、手動で実行して様子を見る事を勧めます。
-指揮役は最初に、起動プロンプトから受け取った値を必須・任意の別と共に出力するので、指示が伝わったかをそこで確かめられます。値を指定せずにskillだけを起動すると、処理は始めず、`dependency-update-setup-routine` で起動プロンプトを作るように案内します。
+指揮役は最初に、起動プロンプトから受け取った値を必須・任意の別と共に出力するので、指示が伝わったかをそこで確認できます。値を指定せずにskillだけを起動すると、処理は始めず、`dependency-update-setup-routine` で起動プロンプトを作るように案内します。
 
 ### 1件の更新を手元でレビューする
 
@@ -73,7 +73,7 @@ failしていてもmergeするCI: example-org/app-serverの `docker-build`
 /dependency-update:dependency-update-report [レビュー対象] [レポートの出力先]
 ```
 
-レビュー対象には、pull requestのURLや番号の他、まだpull requestになっていないbranchや作業ツリーの変更も指定できます。dependabotやrenovateが作った物に限らず、人間が作った更新もレビューします。出力先には、pull requestへのコメント、ファイル、sessionへの表示等を指定します。どちらかを指定しなかった時は、調査を始める前に訊かれます。ユーザーと対話できない環境では、欠けている値を報告して終わります。
+レビュー対象には、pull requestのURLや番号の他、まだpull requestになっていないbranchや作業ツリーの変更も指定できます。dependabotやrenovateが作った物に限らず、人間が作った更新もレビューします。出力先には、pull requestへのコメント、ファイル、sessionへの表示等を指定します。どちらかを指定しなかった時は、調査を始める前に質問されます。ユーザーと対話できない環境では、欠けている値を報告して終わります。
 
 行うのはレビューだけで、コードは直しません。修正が必要な時は、レポートを読んでから同じsessionで頼めます。routine、subagent、通知先は必要ありません。
 

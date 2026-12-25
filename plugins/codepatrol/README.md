@@ -39,7 +39,7 @@ codepatrolは「巡回(patrol)」という発想でこの問題に向き合い�
 ## 前提条件
 
 - **subagentを起動できる環境**: 調査はsubagentが行います
-- **関連リポジトリのclone**: 複数のリポジトリを束ねる場合は、各リポジトリのcloneが手元にある事。cloneの場所は開発者ごとに違うので設定ファイルには書かず、起動時に確かめてmemoryに記録します
+- **関連リポジトリのclone**: 複数のリポジトリを束ねる場合は、各リポジトリのcloneが手元にある事。cloneの場所は開発者ごとに違うので設定ファイルには書かず、起動時に確認してmemoryに記録します
 - **主エージェントのmodel**: Claude CodeのOpus以上のtier（Opus、Fable、Mythos等）で実行します。Sonnet・Haiku等の下位tierでは問題の検出能力が足りないため、リストの生成・調査・レポート出力のいずれもせずに停止します
   - 下位tierで作られた既存の調査対象リスト・観点チェックリストを見つけた場合は、調査の前にOpus以上で作り直します
 - **`codex-consultation` スキル**: リストのレビューと、調査結果の批判的レビューで使用します。リストの生成・更新と調査には必須で、他のスキルや主エージェント自身のレビューで代替しません
@@ -48,7 +48,7 @@ codepatrolは「巡回(patrol)」という発想でこの問題に向き合い�
 - **Cosense書き出しを選ぶ場合**: [cosense CLI](https://www.npmjs.com/package/@helpfeel/cosense-cli)（`npm install -g @helpfeel/cosense-cli`）のインストールとログイン、および [Cosense操作用のskill](https://github.com/helpfeel/cosense-cli) が別途必要です
   - ローカルファイル出力だけを使う場合、これらは不要です
   - トリアージ、状態同期、自動修正は、Cosense書き出しの場合だけ使えます
-- **`kuden` plugin**: 指揮役が `kuden:orchestrator` の心得に従います。subagentの報告の確かめ方、中断後の再開、利用上限に合わせた速度の調整が、ここで決まります
+- **`kuden` plugin**: 指揮役が `kuden:orchestrator` の心得に従います。subagentの報告の確認方法、中断後の再開、利用上限に合わせた速度の調整が、ここで決まります
   - 自動修正では、指揮役がrelease pull requestを作る時とpull requestをmergeする時に、`kuden:github` の心得にも従います
 - **`software-factory-mode` plugin**: 自動修正に必須です。修正するsubagentが、この開発フローに従ってpull requestを作ります。依存する `sanity-review`、`conversation-context` も必要です
   - 調査、トリアージ、状態同期だけを使う場合、これらは使われません

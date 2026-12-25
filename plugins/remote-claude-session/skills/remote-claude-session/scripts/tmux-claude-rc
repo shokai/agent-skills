@@ -60,7 +60,7 @@ done
 if [ -n "$url" ]; then
   echo "$url"
 else
-  echo "remote sessionのURLを30秒以内に取得できなかった。pane $pane の画面で原因を確かめる" >&2
+  echo "remote sessionのURLを30秒以内に取得できなかった。pane $pane の画面で原因を確認する" >&2
 fi
 
 # 切り替える先のclientやterminalが無くても、paneは作れているので失敗にしない

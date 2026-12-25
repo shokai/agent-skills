@@ -13,16 +13,16 @@ dependency-update skillの指揮役から任されて、base branchとconflict�
 
 - 実行環境の条件は、[dependency-update skill](../dependency-update/SKILL.md) の「実行環境の確認」にあるmodelの条件と同じである。着手する前に自分でも確認し、満たさなければ何も変えず、満たさない条件を報告して終了する
 - ユーザーに質問できない。判断がつかない時は、「解消」の定める止め方で止める
-- pull requestの場所、指揮役が確かめたHEAD、cloneの場所、作業ディレクトリは、指揮役の指示に従う
+- pull requestの場所、指揮役が確認したHEAD、cloneの場所、作業ディレクトリは、指揮役の指示に従う
 - 同じリポジトリの別のpull requestを扱うsubagentが並走している事がある。指示された作業ディレクトリの外を変えない
 - pull requestのmergeはしない。指揮役が行う
 
-## 着手する前に確かめる
+## 着手する前に確認する
 
 次の全てを満たす時だけ解消する。満たさなければ、何も変えず、コメントも投稿せずに報告して終える。
 
 - pull requestがまだbase branchとconflictしている
-- pull requestのHEADが、指揮役が確かめたHEADと同じである。違えば、botが先にrebaseした等でconflictの状況が変わっている
+- pull requestのHEADが、指揮役が確認したHEADと同じである。違えば、botが先にrebaseした等でconflictの状況が変わっている
 - 人間のcommitが無い。全てのcommitが、botの物か、dependency-update skillのsubagentがコメントにSHAを書いた物である
 - 人間による未撤回のchanges requested、mergeへの反対、保留の要求が無い
 

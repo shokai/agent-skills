@@ -16,7 +16,7 @@ Claude Codeのremote controlは、パソコンで起動したsessionをスマホ
 
 ## 使い方
 
-作業中に「新規claude --rcを起動して」「〇〇のclaude session作って」「remote claude接続を作って」と伝えると発動します。既存のtmux sessionにwindowとして足すか、新規のtmux sessionを作るかを訊き、起動後にremote sessionのURLを伝えます。
+作業中に「新規claude --rcを起動して」「〇〇のclaude session作って」「remote claude接続を作って」と伝えると発動します。既存のtmux sessionにwindowとして足すか、新規のtmux sessionを作るかを質問し、起動後にremote sessionのURLを伝えます。
 
 同梱のscript `skills/remote-claude-session/scripts/tmux-claude-rc` は単体で動くので、ターミナルから直接使う事もできます。PATHの通った場所にコピーするか、パスを指定して実行します。
 

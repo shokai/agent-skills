@@ -13,7 +13,7 @@ disable-model-invocation: true
 # セキュリティ調査の指揮
 
 リポジトリのソースコードを領域ごとにセキュリティ観点で調査し、レポートを揃える。ユーザーに依頼された時は、揃ったレポートの問題をトリアージし、問題を自動修正し、問題を直すpull requestの状態をページに反映する。
-このsessionは指揮役になる。ユーザーと対話し、調査する領域を決め、subagentに作業を任せ、結果を確かめて記録する。調査する領域が1つでも同じである。
+このsessionは指揮役になる。ユーザーと対話し、調査する領域を決め、subagentに作業を任せ、結果を確認して記録する。調査する領域が1つでも同じである。
 
 指揮役としての振る舞いは、`kuden:orchestrator` skillを読み込み、その基準に従う。指揮役は調査対象のコードを読まない。
 
@@ -44,7 +44,7 @@ subagentには、Opus以上のtierのmodelを指定する。
 
 同じサービスを構成する複数のリポジトリは、1つの `.dev/codepatrol/` と1つのhubページに束ねて調査する。設定を置くリポジトリは1つで、他のリポジトリは関連リポジトリとして `targets.md` のヘッダに一覧がある。領域名の接頭辞でリポジトリを区別する。関連リポジトリの側には `.dev/codepatrol/` を作らず、起動は設定を置くリポジトリで行う。
 
-関連リポジトリのcloneの場所は、開発者ごとに違うので `targets.md` には書かれていない。memoryにあればそれを使い、無ければユーザーに訊いて、次の起動で訊かずに済むようにmemoryに記録する。subagentには、リポジトリごとに絶対パスで伝える。
+関連リポジトリのcloneの場所は、開発者ごとに違うので `targets.md` には書かれていない。memoryにあればそれを使い、無ければユーザーに質問して、次の起動で質問せずに済むようにmemoryに記録する。subagentには、リポジトリごとに絶対パスで伝える。
 
 ## 実行環境の確認
 
@@ -56,7 +56,7 @@ subagentには、Opus以上のtierのmodelを指定する。
 
 `codex exec` を直接実行するのはこの確認だけにする。Codexへの相談は、subagentがSkill toolで `codex-consultation` を呼び出して行う。
 
-ユーザーがCodexのmodel・reasoning effort・Daybreak・fast modeを指定した時は、codex-consultationを使うsubagentへの指示に含める。Daybreakに対応するmodelは限られる。Daybreakが指定された時は、subagentを起動する前に、使うmodelが対応する事をmodelカタログで確かめる。対応していなければ、対応するmodelをユーザーに選んでもらい、指示に含める。
+ユーザーがCodexのmodel・reasoning effort・Daybreak・fast modeを指定した時は、codex-consultationを使うsubagentへの指示に含める。Daybreakに対応するmodelは限られる。Daybreakが指定された時は、subagentを起動する前に、使うmodelが対応する事をmodelカタログで確認する。対応していなければ、対応するmodelをユーザーに選んでもらい、指示に含める。
 
 ## 調査用の作業ツリー
 
@@ -115,7 +115,7 @@ subagentには、リポジトリごとのコードを読む場所と、`.dev/cod
 
 `targets.md` が無い初回は、codepatrol-setupを任せる前に、同じサービスを構成する別のリポジトリが無いかをAskUserQuestionツールで1回確認する。インフラ設定、アップロードや配信を担う別のサーバー、課金サービス、スマホアプリやブラウザ拡張のようなクライアントが典型である。別のリポジトリにある問題は、そのリポジトリを束ねないと検出できない。
 
-- 足す関連リポジトリごとに、名前とcloneの場所を確かめ、領域名の接頭辞をユーザーと決めて、codepatrol-setupへの指示に含める
+- 足す関連リポジトリごとに、名前とcloneの場所を確認し、領域名の接頭辞をユーザーと決めて、codepatrol-setupへの指示に含める
 - クライアントのリポジトリは、自動検出の対象外である。観点マスターもサーバー側を前提にしている。束ねる時は、領域をユーザーがtargets.mdに手動で足し、観点はリポジトリ固有の層で補う事を伝える
 
 初回に限らず、codepatrol-setupの報告にある「関連リポジトリの候補」はユーザーに伝える。足すと決まった物は、同じように名前・場所・接頭辞を決めて、codepatrol-setupに両方のファイルの更新を任せる。
@@ -133,7 +133,7 @@ subagentには、リポジトリごとのコードを読む場所と、`.dev/cod
 
 codepatrol-setupでのCodexのレビューを経ていないリストで、調査を始めない。Codexが止まってレビューが完了しなかった時は、ユーザーに報告して判断を待つ。
 
-調査を始める前に `checklist.md` を読み、[checklistとレポートの責任境界](../codepatrol-setup/checklist-vs-report.md) に合わない記述が入り込んでいないかを確かめる。問題の断定・深刻度・レポートの問題への言及があれば、調査の担当が読む前に取り除く。事実の記述に書き直すのにコードの確認が必要な時は、codepatrol-setupを実行するsubagentに任せる。
+調査を始める前に `checklist.md` を読み、[checklistとレポートの責任境界](../codepatrol-setup/checklist-vs-report.md) に合わない記述が入り込んでいないかを確認する。問題の断定・深刻度・レポートの問題への言及があれば、調査の担当が読む前に取り除く。事実の記述に書き直すのにコードの確認が必要な時は、codepatrol-setupを実行するsubagentに任せる。
 
 subagentの報告から、targets.mdの領域の一覧をユーザーに伝える。領域の分割・統合は、ユーザーがtargets.mdを編集して行う。
 
@@ -162,7 +162,7 @@ subagentの報告から、targets.mdの領域の一覧をユーザーに伝え�
 
 ### Daybreakでの再実行の確認
 
-Codexの提供元のフィルタで相談が止められた時に、Daybreak Blueで同じ相談をやり直してよいかを、最初のsubagentを起動する前にAskUserQuestionツールで1回訊く。使うmodelは、「実行環境の確認」の条件3を満たすmodelのうち、modelカタログでDaybreak Blueに対応する最新の物にし、質問にそのmodel名を添える。該当するmodelが無い時と、ユーザーがDaybreakを指定している時は訊かない。
+Codexの提供元のフィルタで相談が止められた時に、Daybreak Blueで同じ相談をやり直してよいかを、最初のsubagentを起動する前にAskUserQuestionツールで1回質問する。使うmodelは、「実行環境の確認」の条件3を満たすmodelのうち、modelカタログでDaybreak Blueに対応する最新の物にし、質問にそのmodel名を添える。該当するmodelが無い時と、ユーザーがDaybreakを指定している時は質問しない。
 
 ### 指示に含める事
 
@@ -191,17 +191,17 @@ Codexの提供元のフィルタで相談が止められた時に、Daybreak Blu
 
 並列にした組が終わったら、各subagentの報告にある「他の領域と重なりそうな問題」を突き合わせる。同じ問題に別の名前が付いていたら、両方のレポートの該当する問題に、相手の問題への参照と、どちらの名前で1件として扱うかを、1行ずつ足す。
 
-## subagentの報告を確かめる
+## subagentの報告を確認する
 
-ユーザーに報告する前に、以下を自分で確かめる。
+ユーザーに報告する前に、以下を自分で確認する。
 
 - レポートが、設定された書き出し先に出力されている
-- Codexへの相談が最後まで完了している。作業用ディレクトリに残った出力で確かめる
-- Codexへの相談が、codex-consultation skillの手順を通して行われている。subagentの実行の記録を読める時は記録で確かめ、読めない時はsubagentの報告に基づく内容として扱う
+- Codexへの相談が最後まで完了している。作業用ディレクトリに残った出力で確認する
+- Codexへの相談が、codex-consultation skillの手順を通して行われている。subagentの実行の記録を読める時は記録で確認し、読めない時はsubagentの報告に基づく内容として扱う
 
 ## 設定ファイルの変更を記録する
 
-subagentは、作業の中で `checklist.md` と `targets.md` を編集する。subagentはcommitしない。指揮役が差分を確かめて、調査用のbranchにcommitする。`.dev/codepatrol/` をgitで管理しないリポジトリでは、差分を確かめるだけで、commitはしない。
+subagentは、作業の中で `checklist.md` と `targets.md` を編集する。subagentはcommitしない。指揮役が差分を確認して、調査用のbranchにcommitする。`.dev/codepatrol/` をgitで管理しないリポジトリでは、差分を確認するだけで、commitはしない。
 
 - セットアップが終わった時と、レポートが1本できるたびにcommitする。並列にした時は、1組が終わるたびにcommitする
 - 書き出し先がローカルの場合は、レポートのファイルも一緒にcommitする
@@ -211,7 +211,7 @@ subagentは、作業の中で `checklist.md` と `targets.md` を編集する。
 
 ## 進め方
 
-最初の1本は単独で調査させ、結果をユーザーに報告して確認を待つ。レポートの形と手順に問題が無い事を確かめてから、残りの領域に進む。
+最初の1本は単独で調査させ、結果をユーザーに報告して確認を待つ。レポートの形と手順に問題が無い事を確認してから、残りの領域に進む。
 
 それ以降は、1本または1組が終わるごとに短く報告し、承認を待たずに次へ進む。報告には、レポートの場所、問題の件数と深刻度の内訳、Highの問題の名前と要約、実環境の確認が必要な項目の有無を含める。
 
