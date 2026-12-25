@@ -11,10 +11,10 @@ dependency-updateは、1件ごとにAIがレビューレポートを書いてpul
 ## このスキルがやること
 
 1. **レビュー**: 対象リポジトリの未レビューの、dependabotやrenovateが作ったpull request 1件ごとにsubagentを起動し、更新対象の概要、バージョン、変更スコープ、依存関係、使用箇所、release note、コード・設定の修正の要否、過去の失敗を調べたレポートをpull requestにコメント投稿します。レポートの冒頭に「修正無しでmerge可」等の結論を固定の語で書きます。pull requestがどこまで進んだかは、このレポートの有無と内容で判定するので、ラベルで状態を管理しないリポジトリでも使えます。ラベルの名前を起動プロンプトに書いた時は、人間向けの印としてレビュー依頼のラベルを付け、セキュリティ更新と判定した時はそのラベルも付けます
-2. **修正**: 結論が「修正が必要」のdependabotのpull requestを、リポジトリのルール文書が参照する「依存関係の更新時に揃える箇所」の文書の範囲で、subagentが直してpushします。範囲外の修正が要る物は直しません。修正後はCIを待って再レビューします
+2. **修正**: 結論が「修正が必要」のdependabotのpull requestを、リポジトリのルール文書が参照する「依存関係の更新時に揃える箇所」の文書の範囲で、subagentが直してpushします。範囲外の修正が必要な物は直しません。修正後はCIを待って再レビューします
 3. **merge**: 結論が「修正無しでmerge可」で、CIが通り、conflictも人間の反対も無いpull requestを、指揮役が1件ずつmergeします。CIは全てのcheckが失敗せずに終わっている事を条件にし、GitHubの保護規則の必須の指定は読みません。failしていてもmergeしてよいcheckは、起動プロンプトにリポジトリごとに書きます。セキュリティ更新を先にmergeし、状態表現にラベルを使っているリポジトリではmerge後にmerge承認のラベルを付けます。先にmergeした物とconflictしたpull requestは、botが自分でrebaseするのを数分待ちます。subagentのcommitが積まれていてbotがrebaseしない物は、subagentがbase branchを取り込んで解消してpushし、CIを待ってmergeします
-4. **通知**: mergeの予定と結果、mergeしなかった物とその理由、レビューしたpull requestの興味深い更新、修正が必要だが自動では直さなかった等、人間の判断が要るpull requestを、通知先の1つのthreadにまとめて投稿します
-5. **routineの登録**: 起動プロンプトを値を訊いて作り、Claude Code on the webのroutineを作成・更新します
+4. **通知**: mergeの予定と結果、mergeしなかった物とその理由、レビューしたpull requestの興味深い更新、修正が必要だが自動では直さなかった等、人間の判断が必要なpull requestを、通知先の1つのthreadにまとめて投稿します
+5. **routineの登録**: 実行に必要な値を訊いて起動プロンプトを作り、Claude Code on the webのroutineを作成・更新します
 
 ## 含まれるスキル
 
@@ -30,7 +30,7 @@ dependency-updateは、1件ごとにAIがレビューレポートを書いてpul
 
 - **主エージェントのmodel**: ClaudeのOpus以上のtier（Opus、Fable、Mythos等）か、CodexのSol以上のtier（Sol、Astra等）で実行します。条件に当てはまらないmodelでは、何もせずに停止します
 - **subagentを起動できる環境**: レビュー、修正、conflictの解消はsubagentが行います。subagentも同じ条件のmodelで動かします
-- **GitHubにアクセスする手段**: pull requestを読み、コメントを投稿する手段が要ります。修正とconflictの解消にはbranchにpushする手段、mergeにはmergeする手段も要ります。手段が無い工程は行いません
+- **GitHubにアクセスする手段**: pull requestを読み、コメントを投稿する手段が必要です。修正とconflictの解消にはbranchにpushする手段、mergeにはmergeする手段も必要です。手段が無い工程は行いません
 - **通知先に投稿する手段**: Slackのチャンネルのように、返信を1つのthreadにまとめられる場所です。投稿する手段が無い時は、mergeをしません
 - **`kuden` plugin**: 指揮役が `kuden:orchestrator` の心得に従い、mergeとコメントの投稿で `kuden:github` の心得に従います
 - **routineの実行環境**: このpluginと `kuden` pluginをinstallしておきます
@@ -75,7 +75,7 @@ failしていてもmergeするCI: example-org/app-serverの `docker-build`
 
 レビュー対象には、pull requestのURLや番号の他、まだpull requestになっていないbranchや作業ツリーの変更も指定できます。dependabotやrenovateが作った物に限らず、人間が作った更新もレビューします。出力先には、pull requestへのコメント、ファイル、sessionへの表示等を指定します。どちらかを指定しなかった時は、調査を始める前に訊かれます。ユーザーと対話できない環境では、欠けている値を報告して終わります。
 
-行うのはレビューだけで、コードは直しません。修正が要る時は、レポートを読んでから同じsessionで頼めます。routine、subagent、通知先は要りません。
+行うのはレビューだけで、コードは直しません。修正が必要な時は、レポートを読んでから同じsessionで頼めます。routine、subagent、通知先は必要ありません。
 
 routineの対象リポジトリにある、dependabotやrenovateのpull requestにレポートをコメント投稿すると、routineはそれを自分が投稿したレポートと同じように扱います。その結論に従って、リポジトリの自動化段階まで修正やmergeが進みます。branchや作業ツリーの変更をレビューしたレポートでも、pull requestに投稿すれば、pull requestに入っていない変更を前提にした結論のまま使われます。
 

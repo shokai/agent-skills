@@ -4,7 +4,7 @@ Claude Codeのremote session（Remote Control、`claude --remote-control` の短
 
 ## 背景
 
-Claude Codeのremote controlは、パソコンで起動したsessionをスマホから操作できます。sessionは起動したディレクトリのプロジェクトで作業するので、出先で別のリポジトリを独立したsessionで扱いたくなった時は、そのディレクトリで起動したsessionが要ります。
+Claude Codeのremote controlは、パソコンで起動したsessionをスマホから操作できます。sessionは起動したディレクトリのプロジェクトで作業するので、出先で別のリポジトリを独立したsessionで扱いたくなった時は、そのディレクトリで起動したsessionが必要です。
 
 このスキルを入れたsessionを1つremote controlで繋いでおけば、そのsessionに頼んで、別のディレクトリの新しいsessionをいくつでも作れます。
 

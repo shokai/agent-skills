@@ -25,7 +25,7 @@
 - 全てのcommitがbotの物なら、botのrebaseを待つ。dependabotもrenovateも、既定の設定ではconflictすると自分でrebaseする。HEADが変わってconflictが解消されるのを、5分を上限に待つ。待つ間は他の候補のmergeを先に進めてよい。来なければ、次回の実行で判定し直す
 - 修正や解消のsubagentのcommitが積まれている物は、botがrebaseしないので、dependency-update-resolve-conflictを実行するsubagentを起動し、base branchを取り込むmerge commitで解消させる。指示には、pull requestの場所、確かめたHEAD、cloneの場所と作業ディレクトリを含める。rebase and mergeしかできないリポジトリでは、解消しても元のcommitを積み直す時に再びconflictするので、起動せずに次回の実行で判定し直す
 - botのrebaseの後も、subagentの解消の後も、再レビューはしない。どちらも更新する依存関係とバージョンを変えず、解消は機械的に決まるconflictに限る。新しいHEADに対する、mergeの条件にするCIが終わるのを10分を上限に待ち、mergeの条件を全て確かめ直してmergeする。間に合わなければ、次回の実行で判定し直す
-- subagentが止めた旨のコメントを投稿した物は、そのコメントに書かれたHEADのSHAが現在のHEADと同じ間は、解消のsubagentを起動しない。指揮役のskillの「通知」が、人間の判断が要る物として扱う
+- subagentが止めた旨のコメントを投稿した物は、そのコメントに書かれたHEADのSHAが現在のHEADと同じ間は、解消のsubagentを起動しない。指揮役のskillの「通知」が、人間の判断が必要な物として扱う
 
 ## 順序
 
@@ -39,4 +39,4 @@
 
 - merge対象が1件以上ある時は、mergeを始める前に、これからmergeするpull requestの一覧をリポジトリ名・タイトル・URL付きで投稿する。投稿に失敗した時は1件もmergeせず、その旨を完了報告に書く
 - 1件mergeする度に、その結果を投稿する。投稿に失敗した時は、残りのmergeを止めて、その旨を完了報告に書く
-- 全てのmergeが終わったら、候補のうちmergeしなかった物を、その理由付きで投稿する。conflictの解消をpushしたがCIを待ちきれなかった物も含める。mergeした物が0件でも投稿する。結論が「修正が必要」や「merge不可」の物は候補ではなく、指揮役のskillの「通知」が人間の判断が要る物として扱う
+- 全てのmergeが終わったら、候補のうちmergeしなかった物を、その理由付きで投稿する。conflictの解消をpushしたがCIを待ちきれなかった物も含める。mergeした物が0件でも投稿する。結論が「修正が必要」や「merge不可」の物は候補ではなく、指揮役のskillの「通知」が人間の判断が必要な物として扱う
