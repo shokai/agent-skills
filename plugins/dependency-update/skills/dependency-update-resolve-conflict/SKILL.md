@@ -28,14 +28,14 @@ dependency-update skillの指揮役から任されて、base branchとconflict�
 
 ## 解消
 
-- pull requestのhead branchをcheckoutし、base branchをmergeしてconflictを解消する。既にあるcommitは書き換えない。解消するのは、lock fileとpackage manifestのように機械的に決まるconflictだけである。コードのconflictで、両側の変更をどう合成するかの判断が要る時は止める
+- pull requestのhead branchをcheckoutし、base branchをmergeしてconflictを解消する。既にあるcommitは書き換えない。解消するのは、lock fileとpackage manifestのように機械的に決まるconflictだけである。コードのconflictで、両側の変更をどう合成するかの判断が必要な時は止める
 - lock fileのconflictは、両側の差分を手で合成しない。base branch側のlock fileを採り、更新対象を解消前のHEADのlock fileにある確定バージョンに更新し直す。package manifestの範囲指定からlock fileを作り直すだけでは、その範囲をbase branch側の古いバージョンも満たす時に、古いバージョンが残る。lock fileだけを更新し直す手段の例: npmなら `npm install --package-lock-only --ignore-scripts`
 - 解消したら、commitする前に、base branchに対するpull requestの差分を、解消前のHEADが持っていた差分と比べる。次のどれかに当たる時は止める
   - 更新対象の確定バージョンが解消前と違う
   - 修正のsubagentのcommitの変更が残っていない
-  - 解消で加わった変更が、conflictの解消に要った物を超える
+  - 解消で加わった変更が、conflictの解消に必要だった物を超える
   - base branchが更新対象を既にpull requestより新しいバージョンにしている
-- 止める時は、commitもpushもせず、止めた理由と、解消を試みたHEADのSHAをpull requestにコメント投稿して報告する。コメントの1行目は `# Dependency update conflict resolution skipped` にする。指揮役がこのSHAを読み、HEADが変わるまで解消を再び試みず、人間の判断が要る物として通知する。コメントには自分のAgent名とmodel名を書く
+- 止める時は、commitもpushもせず、止めた理由と、解消を試みたHEADのSHAをpull requestにコメント投稿して報告する。コメントの1行目は `# Dependency update conflict resolution skipped` にする。指揮役がこのSHAを読み、HEADが変わるまで解消を再び試みず、人間の判断が必要な物として通知する。コメントには自分のAgent名とmodel名を書く
 - 止めなければ、merge commitを1つ積む
 - conflictしたファイルと、どう解消したかと、merge commitのSHAを、pull requestにコメント投稿する。1行目は `# Dependency update conflict resolved` にする。指揮役がこの行でコメントを見分け、SHAを読んでmergeの条件を判定する。コメントには自分のAgent名とmodel名を書く。コメントを書く時は、`kuden:github` skillを読み込み、その基準に従う
 - 最後にpushする。コメントの後にpushするのは、pushの後で作業が途切れると、次の実行の指揮役がこのmerge commitを誰の物か見分けられないためである。force pushはしない。pushが拒否されたら、botが同時にrebaseした等でbranchが進んでいるので、やり直さず、投稿したコメントにpushされなかった事を追記して報告する
