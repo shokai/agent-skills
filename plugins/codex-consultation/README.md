@@ -24,7 +24,7 @@ Codex CLI（OpenAI）にセカンドオピニオンを求めるAgent Skillです
 
 「codexはAstra mediumで相談して」のように、Codexのmodelやreasoning effortを指定できます。指定しなければcodexコマンドの既定設定が使われます。
 
-「Daybreak Blueを有効化して相談して」と伝えると、CodexのDaybreak Blueを有効にして相談します。Daybreakは、OpenAIの承認を受けたアカウントで使えます。Daybreak Blueに対応するmodelは限られます。使うmodelが対応していない時は、対応するmodelの中からどれを使うかを質問します。
+「Daybreak Blueを有効化して相談して」と伝えると、CodexのDaybreak Blueを有効にして相談します。Daybreakは、OpenAIの承認を受けたアカウントで使えます。Daybreak Blueに対応するmodelは限られます。使うmodelが対応していない場合は、対応するmodelの中からどれを使うかを質問します。
 
 「fast modeで相談して」と伝えると、Codexのfast modeを有効にして相談します。利用枠の消費やtoken料金が増える代わりに、応答が速くなります。
 
