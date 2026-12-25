@@ -1,7 +1,7 @@
 ---
 name: security-news-setup-routine
 description: >-
-  security-news skillの起動プロンプトを、実行に必要な値を訊いて作る。
+  security-news skillの起動プロンプトを、実行に必要な値を質問して作る。
   Claude Code on the webのroutineを作成・更新する手段があれば、routineの登録・更新まで行う。
   ユーザーが手動で起動する。
 argument-hint: "[起動プロンプトだけ]"
@@ -10,15 +10,15 @@ disable-model-invocation: true
 
 # 巡回の起動プロンプトの作成と、routineへの登録
 
-security-news skillを定期的に実行する起動プロンプトを作り、Claude Code on the webのroutineに登録する。routineを扱う手段が無い環境と、「起動プロンプトだけ」と指示された時は、起動プロンプトと、routineの設定で決める事を出力し、登録は人間に任せる。
+security-news skillを定期的に実行する起動プロンプトを作り、Claude Code on the webのroutineに登録する。routineを扱う手段が無い環境と、「起動プロンプトだけ」と指示された場合は、起動プロンプトと、routineの設定で決める事を出力し、登録は人間に任せる。
 
 ## 起動プロンプトを作る
 
-実行に必要な値の定義は、[security-news skill](../security-news/SKILL.md) の「起動プロンプトから受け取る値」にある。それを読み、値をユーザーに訊いて埋める。
+実行に必要な値の定義は、[security-news skill](../security-news/SKILL.md) の「起動プロンプトから受け取る値」にある。それを読み、値をユーザーに質問して埋める。
 
-ニュースソースには、ユーザーが信頼すると決めた物だけを書く。候補を訊かれた時は、開発元が配布物とは別の場所で出している告知や、セキュリティ企業の報告を勧める。配布物と同じリポジトリにあるchangelogやrelease noteは勧めない。そのリポジトリが乗っ取られると、配布物と一緒に書き換えられる。
+ニュースソースには、ユーザーが信頼すると決めた物だけを書く。候補を質問された場合は、開発元が配布物とは別の場所で出している告知や、セキュリティ企業の報告を勧める。配布物と同じリポジトリにあるchangelogやrelease noteは勧めない。そのリポジトリが乗っ取られると、配布物と一緒に書き換えられる。
 
-起動プロンプトには、security-news skillを実行する事と、値だけを書く。手順はskillにあるので、書き写さない。例外をユーザーが求めた時は、skillに優先する指示として起動プロンプトに書く。同じ起動プロンプトを、手元の手動実行にも使える。
+起動プロンプトには、security-news skillを実行する事と、値だけを書く。手順はskillにあるので、書き写さない。例外をユーザーが求めた場合は、skillに優先する指示として起動プロンプトに書く。同じ起動プロンプトを、手元の手動実行にも使える。
 
 ```
 security-news skillを実行する。
@@ -47,7 +47,7 @@ security-news skillを実行する。
 routineの設定で決める事と、その決め方:
 
 - 名前
-- 実行の時刻と周期。ユーザーの現地時刻で訊き、routineの時刻の表現に直して、ユーザーに確かめる
+- 実行の時刻と周期。ユーザーの現地時刻で質問し、routineの時刻の表現に直して、ユーザーに確認する
 - 実行環境。ニュースソースのサイトに届くネットワーク設定の物
 - model。security-news skillの「実行環境の確認」の条件を満たす物
 - routineがcheckoutするリポジトリ。対象リポジトリの一覧と同じにする。対象リポジトリのコードを、指揮役が起動するsubagentが読める環境にする

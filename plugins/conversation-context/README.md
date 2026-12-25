@@ -12,7 +12,7 @@
 ## 前提条件
 
 - exportでのPRの検出とPRコメントへの投稿には、GitHub CLI（`gh`）のインストールと認証が必要
-- importは、GitHubのPRとコメントを読めない時、カレントブランチのローカルファイルだけを読む
+- importは、GitHubのPRとコメントを読めない場合、カレントブランチのローカルファイルだけを読む
 - `kuden` plugin: exportでコンテキストを書き出す時に `kuden:github` の心得に従う
 
 ## 使い方

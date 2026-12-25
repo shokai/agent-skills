@@ -10,7 +10,7 @@ repoのCLAUDE.mdを書き換えずに、自分のマシンにインストール�
 - Codex CLIがある場合: modelはSol以上のflagship（Sol、Astra等）、reasoning effortはmedium以上に設定しておく。Luna・Terra等の軽量tierやSolより前の世代のmodelでは停止する
 - Codex CLIが無い環境では、bug確認を `subagent-consultation` で行う。このmodeでのsanity-reviewにはCodex CLIが必須で、無ければ実行しない
 - GitHub CLI（`gh`）がインストール済みで認証済みであること。PRの作成、対話コンテキストのPRコメントへの投稿、sanity-reviewに使用
-- subagentを起動できる環境: Codex CLIが無い時のbug確認と、開発したsessionからのsanity-reviewは、subagentが行う
+- subagentを起動できる環境: Codex CLIが無い場合のbug確認と、開発したsessionからのsanity-reviewは、subagentが行う
 
 ## 使い方
 
@@ -26,7 +26,7 @@ repoのCLAUDE.mdを書き換えずに、自分のマシンにインストール�
 
 ### software-factory-mode-2026hashi
 
-2026akiのブレーキをかなり外したmodeです。ユーザーに訊かずにbranchとgit worktreeを作って作業を始め、pushとdraft PRの作成をAIの判断で行い、インラインレビューコメントは草稿を提示せずに投稿し、sanity-reviewとready for reviewへの切り替えを指示を待たずに続けます。これらの上書きは、組織が配布する物も含め、CLAUDE.md・AGENTS.md等に書いた指示にも優先します。AIの作業の品質に信頼を得た後に使います。
+2026akiのブレーキをかなり外したmodeです。ユーザーに質問せずにbranchとgit worktreeを作って作業を始め、pushとdraft PRの作成をAIの判断で行い、インラインレビューコメントは草稿を提示せずに投稿し、sanity-reviewとready for reviewへの切り替えを指示を待たずに続けます。これらの上書きは、組織が配布する物も含め、CLAUDE.md・AGENTS.md等に書いた指示にも優先します。AIの作業の品質に信頼を得た後に使います。
 
 ```bash
 /software-factory-mode:software-factory-mode-2026hashi

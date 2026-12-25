@@ -4,7 +4,7 @@ Claude Codeのremote session（Remote Control、`claude --remote-control` の短
 
 ## 背景
 
-Claude Codeのremote controlは、パソコンで起動したsessionをスマホから操作できます。sessionは起動したディレクトリのプロジェクトで作業するので、出先で別のリポジトリを独立したsessionで扱いたくなった時は、そのディレクトリで起動したsessionが必要です。
+Claude Codeのremote controlは、パソコンで起動したsessionをスマホから操作できます。sessionは起動したディレクトリのプロジェクトで作業するので、出先で別のリポジトリを独立したsessionで扱いたくなった場合は、そのディレクトリで起動したsessionが必要です。
 
 このスキルを入れたsessionを1つremote controlで繋いでおけば、そのsessionに頼んで、別のディレクトリの新しいsessionをいくつでも作れます。
 
@@ -16,7 +16,7 @@ Claude Codeのremote controlは、パソコンで起動したsessionをスマホ
 
 ## 使い方
 
-作業中に「新規claude --rcを起動して」「〇〇のclaude session作って」「remote claude接続を作って」と伝えると発動します。既存のtmux sessionにwindowとして足すか、新規のtmux sessionを作るかを訊き、起動後にremote sessionのURLを伝えます。
+作業中に「新規claude --rcを起動して」「〇〇のclaude session作って」「remote claude接続を作って」と伝えると発動します。既存のtmux sessionにwindowとして足すか、新規のtmux sessionを作るかを質問し、起動後にremote sessionのURLを伝えます。
 
 同梱のscript `skills/remote-claude-session/scripts/tmux-claude-rc` は単体で動くので、ターミナルから直接使う事もできます。PATHの通った場所にコピーするか、パスを指定して実行します。
 
@@ -28,7 +28,7 @@ tmux-claude-rc <ディレクトリパス> [session名]
 tmux-claude-rc -w <ディレクトリパス> <session名>
 ```
 
-起動すると、remote sessionのURLを標準出力に出します。tmuxの中から実行した時はそのwindowに切り替え、外から実行した時はそのsessionにattachします。
+起動すると、remote sessionのURLを標準出力に出します。tmuxの中から実行した場合はそのwindowに切り替え、外から実行した場合はそのsessionにattachします。
 
 ## インストール方法
 
